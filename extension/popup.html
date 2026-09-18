@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Guard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 340px;
+      min-height: 280px;
+      background: linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 100%);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: #e0e0e0;
+      overflow: hidden;
+    }
+
+    /* ── Header ───────────────────────────────────────────────────── */
+    .popup-header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .popup-logo {
+      font-size: 28px;
+      filter: drop-shadow(0 0 8px rgba(229, 57, 53, 0.6));
+    }
+
+    .popup-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .popup-subtitle {
+      font-size: 11px;
+      color: #9e9e9e;
+      margin-top: 2px;
+    }
+
+    /* ── Status Badge ─────────────────────────────────────────────── */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #9e9e9e;
+      transition: background 0.3s;
+    }
+
+    .status-dot.online  { background: #4CAF50; box-shadow: 0 0 6px #4CAF50; }
+    .status-dot.offline { background: #E53935; box-shadow: 0 0 6px #E53935; }
+
+    .status-text {
+      font-size: 13px;
+      color: #bdbdbd;
+    }
+
+    .status-model {
+      margin-left: auto;
+      font-size: 11px;
+      color: #757575;
+      background: rgba(255,255,255,0.06);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    /* ── Main Body ────────────────────────────────────────────────── */
+    .popup-body {
+      padding: 18px 20px;
+    }
+
+    /* Review counter card */
+    .review-counter {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #E53935;
+      line-height: 1;
+    }
+
+    .counter-label {
+      font-size: 13px;
+      color: #9e9e9e;
+      line-height: 1.4;
+    }
+
+    .counter-label strong {
+      display: block;
+      color: #e0e0e0;
+      font-size: 14px;
+    }
+
+    /* ── Analyze Button ───────────────────────────────────────────── */
+    #analyze-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #E53935, #B71C1C);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(229, 57, 53, 0.4);
+    }
+
+    #analyze-btn:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    #analyze-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ── Footer Text ──────────────────────────────────────────────── */
+    .popup-footer {
+      padding: 10px 20px 14px;
+      font-size: 11px;
+      color: #616161;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── Spinner ──────────────────────────────────────────────── */
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: popup-spin 0.7s linear infinite;
+    }
+
+    @keyframes popup-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="popup-header">
+    <span class="popup-logo">🛡️</span>
+    <div>
+      <div class="popup-title">Review Guard</div>
+      <div class="popup-subtitle">Fake Review Detector</div>
+    </div>
+  </div>
+
+  <!-- Backend Status -->
+  <div class="status-bar">
+    <div id="status-dot" class="status-dot"></div>
+    <span id="status-text" class="status-text">Checking backend...</span>
+    <span id="model-badge" class="status-model" style="display:none;"></span>
+  </div>
+
+  <!-- Body -->
+  <div class="popup-body">
+    <!-- Review count card -->
+    <div class="review-counter">
+      <div class="counter-number" id="review-count">—</div>
+      <div class="counter-label">
+        <strong>Reviews Detected</strong>
+        on the current page
+      </div>
+    </div>
+
+    <!-- Analyze button -->
+    <button id="analyze-btn">
+      <span>🔍</span>
+      <span id="analyze-btn-text">Analyze This Page</span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div class="popup-footer">
+    Supports IMDb, BookMyShow, and any review site
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

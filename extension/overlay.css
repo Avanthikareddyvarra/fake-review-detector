@@ -1,0 +1,54 @@
+/**
+ * overlay.css — Review Guard Overlay Styles
+ *
+ * Scoped styles for the Review Guard overlay panel.
+ * All selectors use the rg- prefix to prevent conflicts with host stylesheets.
+ * WHY inline rather than class-based for core layout: content scripts run in
+ * an isolated context; inline styles on dynamically-created elements are more
+ * reliable across diverse host page CSS environments.
+ */
+
+/* Scrollbar styling for dark panels */
+#rg-left-panel::-webkit-scrollbar,
+#rg-right-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+#rg-left-panel::-webkit-scrollbar-track,
+#rg-right-panel::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+
+#rg-left-panel::-webkit-scrollbar-thumb,
+#rg-right-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+#rg-left-panel::-webkit-scrollbar-thumb:hover,
+#rg-right-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Card hover lift effect */
+.rg-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+
+.rg-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Close button hover */
+#rg-close-btn:hover {
+  background: rgba(229, 57, 53, 0.3) !important;
+}
+
+/* Responsive stacking for mobile */
+@media (max-width: 768px) {
+  #rg-main-panel {
+    width: 100vw !important;
+  }
+}
