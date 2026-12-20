@@ -18,7 +18,7 @@ import os
 import time
 from datetime import datetime
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from flask_cors import CORS
 
 try:
@@ -57,19 +57,7 @@ except Exception as startup_error:
 
 @app.route("/", methods=["GET"])
 def index():
-    return jsonify({
-        "name": "Review Guard API",
-        "status": "ok",
-        "endpoints": {
-            "health": "GET /health",
-            "analyze_reviews": {
-                "method": "POST",
-                "path": "/analyze-reviews",
-                "content_type": "application/json",
-                "body": {"reviews": ["Review text"], "site": "example.com"},
-            },
-        },
-    })
+    return render_template("index.html")
 
 
 @app.route("/health", methods=["GET"])
