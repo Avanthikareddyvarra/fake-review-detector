@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  const BACKEND_URL        = "http://localhost:5000";
+  const BACKEND_URL        = "https://review-guard-api.onrender.com";
   const ANALYZE_ENDPOINT   = BACKEND_URL + "/analyze-reviews";
   const REQUEST_TIMEOUT_MS = 30000;
   // Increase min length to avoid picking up nav links and short UI text

@@ -12,7 +12,7 @@
  * storage as a shared state channel.
  */
 
-const HEALTH_URL = "http://localhost:5000/health";
+const HEALTH_URL = "https://review-guard-api.onrender.com/health";
 const HEALTH_TIMEOUT_MS = 3000; // Fast timeout so the popup doesn't hang
 
 const statusDot  = document.getElementById("status-dot");
