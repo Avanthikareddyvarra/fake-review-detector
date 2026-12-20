@@ -55,6 +55,23 @@ except Exception as startup_error:
 
 # ─── Endpoints ────────────────────────────────────────────────────────────────
 
+@app.route("/", methods=["GET"])
+def index():
+    return jsonify({
+        "name": "Review Guard API",
+        "status": "ok",
+        "endpoints": {
+            "health": "GET /health",
+            "analyze_reviews": {
+                "method": "POST",
+                "path": "/analyze-reviews",
+                "content_type": "application/json",
+                "body": {"reviews": ["Review text"], "site": "example.com"},
+            },
+        },
+    })
+
+
 @app.route("/health", methods=["GET"])
 def health_check():
     """
