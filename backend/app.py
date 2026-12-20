@@ -14,13 +14,17 @@ realistic-looking results while the real model is being trained.
 """
 
 import logging
+import os
 import time
 from datetime import datetime
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
-from predictor import ReviewPredictor
+try:
+    from .predictor import ReviewPredictor
+except ImportError:
+    from predictor import ReviewPredictor
 
 # ─── Logging Setup ────────────────────────────────────────────────────────────
 # Use a structured format with timestamps so each request can be traced.
@@ -164,5 +168,8 @@ if __name__ == "__main__":
     logger.info("  Review Guard Backend  —  http://localhost:5000")
     logger.info(f"  Active model mode: {predictor.mode.upper()}")
     logger.info("=" * 55)
-    # debug=False in production; use debug=True only for development
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5000")),
+        debug=False,
+    )
